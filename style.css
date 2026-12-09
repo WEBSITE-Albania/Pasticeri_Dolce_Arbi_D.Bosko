@@ -223,7 +223,7 @@ body::before {
 .doodle--cherries  { display: none; }
 .doodle--macaron   { width: 60px;  left: -6px;   top: 50%;   margin-top: -22px; --rot: -16deg; }
 .doodle--slice     { width: 92px;  right: -30px; top: 50%;   margin-top: -34px; --rot: 10deg; }
-.doodle--cupcake   { display: none; width: 50px; }
+.doodle--cupcake   { width: 40px;  right: 4px;   top: 42px;  --rot: -8deg; }
 /* footer illustrations live in the footer's own top padding */
 .doodle--cake      { width: 104px; left: -24px;  top: 0;     --rot: 6deg; }
 .doodle--sparkle   { width: 12px; }
