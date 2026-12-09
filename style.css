@@ -1,0 +1,433 @@
+/* ==========================================================================
+   Pasticeri Arbi · Dolçe Arbi — landing page
+   Palette refined from the original logo
+   ========================================================================== */
+
+:root {
+  --choc: #583C38;          /* logo chocolate brown */
+  --choc-deep: #45302C;
+  --vanilla: #FDE9CE;       /* logo cream */
+  --ivory: #FFF8EE;
+  --caramel: #B68E72;
+  --caramel-soft: rgba(182, 142, 114, 0.55);
+  --ink-muted: #6E5148;
+
+  --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  --card-w: 400px;
+  --btn-h: 3.6rem;
+  --radius: 14px;
+  --ease: cubic-bezier(.22, .7, .25, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+  font-family: var(--serif);
+  color: var(--choc);
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% 18%, rgba(253, 233, 206, .75), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(253, 233, 206, .45), transparent 70%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* extremely delicate paper grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .23 0 0 0 0 .2 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Card — an arched pâtisserie window framed by a double fine line,
+   echoing the double ring of the logo
+   -------------------------------------------------------------------------- */
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--card-w);
+  padding: 26px 26px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 50% 50% 22px 22px / 150px 150px 22px 22px;
+  background: rgba(255, 251, 245, .72);
+  box-shadow: 0 18px 40px -28px rgba(88, 60, 56, .35);
+}
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.card::before {
+  inset: 0;
+  border: 1.5px solid var(--caramel);
+}
+
+.card::after {
+  inset: 6px;
+  border: 1px solid var(--caramel-soft);
+  border-radius: 50% 50% 17px 17px / 144px 144px 17px 17px;
+}
+
+/* --------------------------------------------------------------------------
+   Logo
+   -------------------------------------------------------------------------- */
+.brand {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.brand__logo {
+  display: block;
+  width: min(100%, 304px);
+  height: auto;               /* preserves the original proportions */
+  filter: drop-shadow(0 6px 10px rgba(88, 60, 56, .16));
+}
+
+/* --------------------------------------------------------------------------
+   Illustrations
+   -------------------------------------------------------------------------- */
+.sketch {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: var(--choc);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vitrine {
+  width: 100%;
+  max-width: 330px;
+  margin: 4px auto 0;
+}
+
+.sketch--vitrine {
+  width: 100%;
+  height: auto;
+  stroke-width: 1.75;
+}
+
+.side {
+  display: none;
+  position: fixed;
+  top: 50%;
+  pointer-events: none;
+}
+
+.side .sketch {
+  stroke: var(--caramel);
+  stroke-width: 1.5;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.actions {
+  width: 100%;
+  max-width: 330px;
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.btn {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr 1.5rem;
+  align-items: center;
+  column-gap: .5rem;
+  min-height: var(--btn-h);
+  padding: 0 1.15rem;
+  border-radius: var(--radius);
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: .015em;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform .35s var(--ease),
+    box-shadow .35s var(--ease),
+    background-color .35s var(--ease);
+}
+
+/* inner hairline — the logo's double ring, in miniature */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: calc(var(--radius) - 4px);
+  pointer-events: none;
+  transition: inset .35s var(--ease), opacity .35s var(--ease);
+}
+
+.btn__icon {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.btn__icon svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform .45s var(--ease);
+}
+
+.btn__label { white-space: nowrap; }
+
+/* primary — Google review */
+.btn--primary {
+  color: var(--vanilla);
+  background-color: var(--choc);
+  border: 1.5px solid var(--choc);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .08) inset,
+    0 10px 22px -12px rgba(69, 48, 44, .7);
+}
+
+.btn--primary::after { border: 1px solid rgba(253, 233, 206, .4); }
+
+.btn--primary .star {
+  fill: var(--vanilla);
+  stroke: var(--vanilla);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+/* soft light sweep across the primary button */
+.btn--primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(253, 233, 206, .16) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+/* secondary — Instagram */
+.btn--secondary {
+  color: var(--choc);
+  background-color: var(--vanilla);
+  border: 1.5px solid var(--choc);
+}
+
+.btn--secondary::after { border: 1px solid var(--caramel-soft); }
+
+.btn--secondary svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.btn--secondary svg .dot { fill: currentColor; stroke: none; }
+
+/* interactions */
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn:hover::after { inset: 5px; }
+  .btn--primary:hover {
+    background-color: var(--choc-deep);
+    box-shadow: 0 14px 26px -12px rgba(69, 48, 44, .75);
+  }
+  .btn--primary:hover .btn__icon svg { transform: rotate(72deg) scale(1.08); }
+  .btn--secondary:hover {
+    background-color: #FBE1BF;
+    box-shadow: 0 12px 22px -14px rgba(88, 60, 56, .5);
+  }
+  .btn--secondary:hover .btn__icon svg { transform: scale(1.1); }
+  .btn--primary:hover::before { animation: sweep 1s var(--ease); }
+}
+
+.btn:active {
+  transform: translateY(0) scale(.975);
+  transition-duration: .12s;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--choc);
+  outline-offset: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Location + footer
+   -------------------------------------------------------------------------- */
+.location {
+  margin: 18px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--choc);
+}
+
+.location__pin {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: var(--caramel);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.footer p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: .98rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: var(--ink-muted);
+  text-wrap: balance;
+}
+
+/* --------------------------------------------------------------------------
+   Motion — line drawing (enabled by script.js) and gentle entrance
+   -------------------------------------------------------------------------- */
+@keyframes sweep {
+  from { transform: translateX(-120%); }
+  to   { transform: translateX(120%); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0); }
+  50%      { transform: scale(1.16) rotate(18deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand    { animation: rise .8s var(--ease) both; }
+  .actions  { animation: rise .8s var(--ease) .35s both; }
+  .location { animation: rise .8s var(--ease) .5s both; }
+  .footer   { animation: rise .8s var(--ease) .6s both; }
+
+  .btn--primary::before { animation: sweep 1.6s var(--ease) 1.6s both; }
+  .btn--primary .btn__icon svg { animation: twinkle 1.2s var(--ease) 1.9s both; }
+
+  .js-draw .ink {
+    stroke-dasharray: var(--len) var(--len);
+    stroke-dashoffset: var(--len);
+    animation: draw 2.2s cubic-bezier(.45, .05, .25, 1) var(--delay, 0s) forwards;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+/* small phones */
+@media (max-width: 360px) {
+  .card { padding: 24px 18px 20px; }
+  .btn {
+    grid-template-columns: 1.3rem 1fr .4rem;
+    column-gap: .4rem;
+    padding: 0 .8rem;
+    font-size: 1.14rem;
+    letter-spacing: 0;
+  }
+}
+
+/* short screens: keep everything within one viewport */
+@media (max-height: 680px) {
+  body { gap: 10px; }
+  .card { padding-top: 20px; padding-bottom: 18px; }
+  .brand__logo { width: min(100%, 262px); }
+  .vitrine { max-width: 290px; }
+  .actions { margin-top: 12px; gap: 10px; }
+  :root { --btn-h: 3.35rem; }
+  .location { margin-top: 14px; }
+}
+
+@media (max-height: 580px) {
+  .brand__logo { width: min(100%, 220px); }
+  .vitrine { max-width: 250px; margin-top: 0; }
+}
+
+/* tablets & desktop */
+@media (min-width: 600px) and (min-height: 700px) {
+  :root { --card-w: 430px; }
+  .card { padding: 34px 34px 26px; }
+  .brand__logo { width: min(100%, 330px); }
+  .vitrine { max-width: 340px; margin-top: 8px; }
+  .actions { max-width: 340px; margin-top: 20px; }
+}
+
+/* wide screens: framing illustrations on both sides */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .side { display: block; }
+  .side--left  { left: calc(50% - 450px); transform: translate(-50%, -48%) rotate(-16deg); }
+  .side--right { left: calc(50% + 450px); transform: translate(-50%, -38%) rotate(4deg); }
+  .side--left .sketch  { width: 130px; }
+  .side--right .sketch { width: 200px; }
+}
+
+@media (min-width: 1300px) and (min-height: 600px) {
+  .side--left  { left: calc(50% - 500px); }
+  .side--right { left: calc(50% + 500px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
