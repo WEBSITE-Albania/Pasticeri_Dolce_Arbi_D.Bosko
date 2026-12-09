@@ -38,6 +38,10 @@
   :root { --vh: 1svh; }
 }
 
+@supports (width: round(1.5px, 1px)) {
+  :root { --aw-stripe: round(clamp(30px, 8.4vw, 48px), 1px); }
+}
+
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -95,35 +99,32 @@ body::before {
   filter: drop-shadow(0 4px 4px rgba(86, 60, 53, .13));
 }
 
-.awning__trim,
-.awning__fabric {
+/* a centred row of stripes; the middle one is chocolate */
+.awning__stripes {
   position: absolute;
-  inset: 0;
-  --scallop-mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--r) + 1px) no-repeat,
-    radial-gradient(circle at 50% 0, #000 calc(var(--r) - .6px), transparent var(--r))
-      50% 100% / var(--aw-stripe) var(--r) repeat-x;
-  -webkit-mask: var(--scallop-mask);
-          mask: var(--scallop-mask);
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  height: 100%;
 }
 
-/* piped caramel edge peeking out beneath every scallop */
-.awning__trim {
-  --r: calc(var(--aw-stripe) / 2 + 2px);
-  background: var(--caramel);
-}
-
-.awning__fabric {
-  --r: calc(var(--aw-stripe) / 2);
-  bottom: 2px;
-  background:
+/* one stripe = one element: straight top + semicircular bottom */
+.awning__stripes > i {
+  flex: none;
+  width: var(--aw-stripe);
+  height: calc(100% - 2px);
+  border-radius: 0 0 calc(var(--aw-stripe) / 2) calc(var(--aw-stripe) / 2);
+  background-color: var(--vanilla);
+  background-image:
     /* rail at the top + soft fold shading toward the valance */
     linear-gradient(180deg, var(--choc-deep) 0 3px, rgba(69, 48, 42, .16) 3px, rgba(69, 48, 42, 0) 40%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0) 55%, rgba(69, 48, 42, .07) 100%),
-    /* chocolate / vanilla stripes, centred on a chocolate stripe */
-    linear-gradient(90deg, var(--choc) 0 50%, var(--vanilla) 50% 100%)
-      calc(50% + var(--aw-stripe) / 2) 0 / calc(var(--aw-stripe) * 2) 100% repeat-x;
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 55%, rgba(69, 48, 42, .07) 100%);
+  /* piped caramel edge peeking out beneath every scallop */
+  box-shadow: 0 2px 0 0 var(--caramel);
 }
+
+.awning__stripes > i:nth-child(odd) { background-color: var(--choc); }
 
 /* --------------------------------------------------------------------------
    Page flow — full-width rows; content centred, illustrations pinned
